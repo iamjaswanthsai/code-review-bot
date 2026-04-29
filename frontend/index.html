@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered code review bot dashboard — track PR reviews, issues, and costs.">
+    <title>AI Code Review Bot — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dash-header">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>AI Code Review Bot</h1>
+                    <p class="subtitle">Intelligent PR Analysis powered by Gemini</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Manual Review Panel -->
+        <section class="review-panel glass-card">
+            <h2>🔍 Review a Pull Request</h2>
+            <p class="panel-desc">Enter a GitHub repo and PR number to trigger an AI code review.</p>
+            <div class="review-form">
+                <div class="input-group">
+                    <label for="repoInput">Repository</label>
+                    <input type="text" id="repoInput" placeholder="owner/repo" spellcheck="false">
+                </div>
+                <div class="input-group">
+                    <label for="prInput">PR Number</label>
+                    <input type="number" id="prInput" placeholder="42" min="1">
+                </div>
+                <div class="input-group checkbox-group">
+                    <input type="checkbox" id="postToGithub">
+                    <label for="postToGithub">Post review to GitHub</label>
+                </div>
+                <button class="btn-primary" id="reviewBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Run Review
+                </button>
+            </div>
+            <div class="review-loading" id="reviewLoading" style="display:none">
+                <div class="spinner"></div>
+                <p>Analyzing PR... This may take a moment.</p>
+            </div>
+        </section>
+
+        <!-- Review Result -->
+        <section class="review-result glass-card" id="reviewResult" style="display:none">
+            <div class="result-header">
+                <div class="assessment-badge" id="assessmentBadge">—</div>
+                <div class="result-meta">
+                    <h3 id="resultTitle">Review Result</h3>
+                    <p id="resultMeta">—</p>
+                </div>
+            </div>
+            <div class="result-summary" id="resultSummary"></div>
+            <div class="result-stats">
+                <div class="stat-chip critical"><span id="rCritical">0</span> Critical</div>
+                <div class="stat-chip warning"><span id="rWarning">0</span> Warnings</div>
+                <div class="stat-chip info"><span id="rInfo">0</span> Info</div>
+                <div class="stat-chip tokens"><span id="rTokens">0</span> Tokens</div>
+                <div class="stat-chip cost"><span id="rCost">$0</span></div>
+            </div>
+            <div class="file-reviews" id="fileReviews"></div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <div class="stat-card glass-card">
+                <span class="stat-number" id="totalReviews">0</span>
+                <span class="stat-label">Total Reviews</span>
+            </div>
+            <div class="stat-card glass-card">
+                <span class="stat-number" id="totalIssues">0</span>
+                <span class="stat-label">Issues Found</span>
+            </div>
+            <div class="stat-card glass-card">
+                <span class="stat-number critical-text" id="totalCritical">0</span>
+                <span class="stat-label">Critical Issues</span>
+            </div>
+            <div class="stat-card glass-card">
+                <span class="stat-number" id="totalCost">$0</span>
+                <span class="stat-label">Total Cost</span>
+            </div>
+        </section>
+
+        <!-- Review History -->
+        <section class="history-section glass-card">
+            <h2>📋 Review History</h2>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Repository</th>
+                            <th>PR</th>
+                            <th>Author</th>
+                            <th>Assessment</th>
+                            <th>Issues</th>
+                            <th>Cost</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="7" class="empty-state">No reviews yet</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
