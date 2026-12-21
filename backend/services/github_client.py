@@ -13,7 +13,6 @@ import logging
 from typing import Optional
 
 from github import Github, GithubException
-from github.PullRequest import PullRequest
 
 from backend.config import settings
 from backend.models.schemas import PRInfo, ReviewComment, ReviewResult
