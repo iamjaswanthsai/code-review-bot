@@ -19,7 +19,7 @@ from backend.services.github_client import GitHubClient
 from backend.services.diff_parser import parse_pr_diffs
 from backend.services.analyzer import CodeAnalyzer
 from backend.models.database import review_db
-from backend.models.schemas import ReviewRecord, ReviewResult
+from backend.models.schemas import ReviewRecord
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["webhook"])
